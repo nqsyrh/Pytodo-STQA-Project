@@ -1,7 +1,7 @@
 # Live Demonstration Script
 
 **Target time:** 4–5 minutes. Follow the lecturer's time allocation if it is different.
-**Presenter:** [Automation coordinator name]. Speakers must be assigned and the demo rehearsed on the presentation laptop. This file does not claim that a rehearsal has taken place.
+Speakers must be assigned and the demo rehearsed on the presentation laptop. This file does not claim that a rehearsal has taken place.
 
 ## 1. Preparation (the day before)
 
