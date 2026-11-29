@@ -1,0 +1,52 @@
+# CI/CD pipeline for PyTodo Pro (quality gates: fast checks first, slow checks last).
+#
+# Known-defect tests are EXPECTED to fail until the developers fix the app, so a run
+# on the supplied app shows red on purpose. That is why this pipeline is started by
+# hand (Actions tab -> PyTodo Pro QA -> Run workflow) instead of on every push.
+# In a real team the trigger would be:  on: [push, pull_request]
+name: PyTodo Pro QA
+
+on: workflow_dispatch
+
+jobs:
+  static-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install bandit flake8
+      # SAST: flags the hard-coded secret key, debug=True and the f-string SQL (DEF-006, DEF-014)
+      - run: bandit -r app -ll
+        continue-on-error: true
+      - run: flake8 app --max-line-length 120 --count --exit-zero
+
+  unit-and-api:
+    needs: static-analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r app/requirements.txt -r requirements-test.txt
+      - run: python -m pytest test_setup_check.py -q
+      - name: White-box unit tests + coverage
+        run: python -m pytest -m unit --cov=helpers --cov-branch --junitxml=unit.xml
+      - name: Focused regression suite (API, black-box, security)
+        run: python -m pytest -m "regression and not ui" --junitxml=regression.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-reports, path: "*.xml" }
+
+  ui-smoke:
+    needs: unit-and-api
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r app/requirements.txt -r requirements-test.txt
+      - run: (cd app && python app.py &) && sleep 4
+      - name: Selenium smoke (headless Chrome)
+        run: python -m pytest -m ui -v
