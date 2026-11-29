@@ -1,0 +1,1 @@
+`werkzeug_debugger_TC-SEC-013.png`: the traceback and file paths shown on a server error when the app runs with debug on, as supplied (DEF-014). Triggered by an invalid due date (DEF-008). Captured from the real app by `tools/capture_evidence.py`. Automated security results: `07_Test_Management/Execution_Evidence/pytest_all.log`.
