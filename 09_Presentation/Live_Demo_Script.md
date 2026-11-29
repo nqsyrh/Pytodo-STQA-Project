@@ -1,9 +1,5 @@
 # Live Demonstration Script
 
-**Target time:** about 5 minutes (slide 16).
-**Driver:** Shervona Faith Julian (laptop). **Speakers:** Nureen, Afiqah, Shervona, Syafiqah, as listed per step.
-**Runner:** `09_Presentation/demo.ps1` prints each command before running it and waits for Enter between steps.
-
 ## 1. Preparation (the day before)
 
 The app in `app/` is the supplied copy and has not been modified. Every automated test creates its own temporary SQLite database and disposable accounts (`qa_user1`, `qa_user2`). The runner deletes only `app/pytodo_pro.db`, the local database used for the browser part.
