@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+reports/
+*.db
+.coverage
+02_White_Box_Coverage/coverage_html/
+05_Security_Performance/performance/results/u*_*.csv
+03_Special_Testing/scripts/axe.min.js
